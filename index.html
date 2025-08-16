@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B Suhas • Portfolio</title>
+  <meta name="description" content="B Suhas — CSE student & developer. Web, ML, data, projects, resume, and contact." />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    /* =================== THEME (Murari-like colors) =================== */
+    :root{
+      --bg: #eef6ff;              /* soft light blue */
+      --bg-accent: #e6f1ff;       /* page section tint */
+      --text: #0f172a;            /* dark slate */
+      --muted: #475569;           /* slate */
+      --card: #ffffff;            /* white cards */
+      --border: #d5e3ff;          /* light blue border */
+      --shadow: 0 12px 32px rgba(15, 23, 42, .06);
+      --primary1: #7c3aed;        /* violet */
+      --primary2: #22d3ee;        /* cyan */
+      --btnStart: #6a5af9;        /* violet-ish */
+      --btnEnd: #22d3ee;          /* cyan */
+    }
+    .dark{
+      --bg: #0b1220;              /* deep navy */
+      --bg-accent: #0e1628;
+      --text: #e5e7eb;            /* light text */
+      --muted: #9aa8bf;
+      --card: #0f1a2f;            /* glassy navy */
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 12px 34px rgba(2, 6, 23, .55);
+      --btnStart: #7c3aed;
+      --btnEnd: #06b6d4;
+    }
+
+    /* =================== BASE =================== */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Inter, Roboto, Arial;
+         background: var(--bg); color: var(--text); line-height: 1.6}
+    .container{width:min(1200px, 92%); margin:0 auto}
+    .section{padding:72px 0}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow)}
+
+    /* =================== NAV =================== */
+    .nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.6); backdrop-filter: blur(12px); border-bottom:1px solid var(--border)}
+    .dark .nav{background:rgba(15,23,42,.55)}
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{font-family: "Segoe UI", system-ui; font-weight:800; font-size:22px}
+    .links{display:flex; align-items:center; gap:16px}
+    .links a{color:var(--text); text-decoration:none; padding:8px 10px; border-radius:10px}
+    .links a:hover{background:linear-gradient(135deg, rgba(122, 58, 237, .12), rgba(34,211,238,.12))}
+    .icon-btn{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:12px; border:1px solid var(--border); background:var(--card)}
+
+    /* Theme toggle icon */
+    .toggle{width:42px; height:42px; border-radius:12px; border:1px solid var(--border); background:var(--card); cursor:pointer}
+
+    /* =================== BUTTON (fancy) =================== */
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; border:0; color:#fff;
+         background: linear-gradient(135deg, var(--btnStart), var(--btnEnd)); cursor:pointer; font-weight:700; position:relative; overflow:hidden; box-shadow: 0 12px 28px rgba(34, 211, 238, .25)}
+    .btn .shimmer{position:absolute; inset:0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+                  transform: translateX(-120%); animation: shimmer 2.2s infinite ease-in-out}
+    .btn:hover .shimmer{animation-duration:1.2s}
+    @keyframes shimmer{0%{transform:translateX(-120%)}60%{transform:translateX(120%)}100%{transform:translateX(120%)}}
+
+    /* =================== HERO =================== */
+    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:32px; align-items:center; padding:40px 0}
+    .hero h1{font-size:clamp(28px, 3.8vw + 10px, 60px); margin:0 0 8px; letter-spacing:.4px}
+    .hero .greet{font-weight:900; font-family: ui-rounded, system-ui, Segoe UI, Inter}
+    .hero .tagline{font-size:clamp(18px, 1.1vw + 8px, 22px); color:var(--muted); margin:10px 0 22px}
+
+    /* Code card on the right */
+    .codecard{position:relative; padding:18px; border-radius:14px; border:1px solid var(--border); background:var(--card); box-shadow:var(--shadow)}
+    .code-top{display:flex; align-items:center; gap:8px; padding:6px 10px; border-bottom:1px solid var(--border); color:var(--muted)}
+    .dot{width:10px; height:10px; border-radius:50%}
+    .d-red{background:#ff6b6b}.d-yellow{background:#ffd166}.d-green{background:#06d6a0}
+    pre{margin:10px 0 0; white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:14px}
+    .callout{position:relative; margin-top:8px}
+    .callout::after{content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:-10px; width:22px; height:22px; background:var(--card); border-left:1px solid var(--border); border-bottom:1px solid var(--border); rotate:45deg}
+    .hero-ill{margin-top:24px; border-radius:16px; overflow:hidden; border:1px solid var(--border)}
+    .hero-ill img{display:block; width:100%; height:auto}
+
+    /* Social quadrant */
+    .social-quad{display:grid; grid-template-columns:1fr 1fr; width:120px; gap:10px; margin-top:22px}
+    .sbtn{display:grid; place-items:center; height:56px; border-radius:14px; border:1px solid var(--border); background:var(--card); box-shadow:var(--shadow)}
+    .sbtn:hover{outline:2px solid rgba(34,211,238,.25)}
+
+    /* =================== SKILLS =================== */
+    .skills-wrap{display:grid; grid-template-columns: 1fr 1fr; gap:28px}
+    .skills-text{padding:22px}
+    .skills-grid{display:grid; grid-template-columns: repeat(4,1fr); gap:16px; padding:18px}
+    .skill{display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px; border-radius:14px; border:1px solid var(--border); background:var(--bg-accent)}
+    .skill img{width:34px; height:34px}
+
+    /* =================== PROJECTS =================== */
+    .projects-grid{display:grid; grid-template-columns: repeat(3,1fr); gap:18px}
+    .project{padding:18px}
+    .project h3{margin:10px 0 6px}
+    .project p{margin:0; color:var(--muted)}
+
+    /* =================== RESUME =================== */
+    .resume-wrap{display:grid; grid-template-columns: 1fr 280px; gap:22px; align-items:flex-start}
+    .resume-preview{height:78vh}
+    .resume-preview iframe{width:100%; height:100%; border:1px solid var(--border); border-radius:14px; background:var(--card)}
+
+    /* =================== CONTACT =================== */
+    .contact-grid{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+
+    /* =================== FOOTER =================== */
+    footer{padding:36px 0; color:var(--muted)}
+
+    /* =================== RESPONSIVE =================== */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .skills-wrap{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns: repeat(3,1fr)}
+      .projects-grid{grid-template-columns: 1fr 1fr}
+      .resume-wrap{grid-template-columns:1fr}
+    }
+    @media (max-width: 620px){
+      .skills-grid{grid-template-columns: repeat(2,1fr)}
+      .projects-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- =================== NAV =================== -->
+  <nav class="nav">
+    <div class="container nav-wrap">
+      <div class="brand">Portfolio</div>
+      <div class="links">
+        
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <button class="toggle" id="themeToggle" title="Toggle theme">🌙</button>
+        <a class="icon-btn" href="https://github.com/suhasbshetty" title="GitHub" onclick="https://github.com/suhasbshetty">🐱</a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/bsuhas1208" title="LinkedIn" onclick="http://www.linkedin.com/in/bsuhas1208">in</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =================== HERO =================== -->
+    <section class="container hero" id="about">
+      <!-- Left -->
+      <div>
+        <h1 class="greet">Hey There <span aria-hidden="true">👋</span><br/>I'm Suhas</h1>
+      <h2 style="margin:6px 0 0; font-weight:800">
+        <h2>
+  <span id="typing-text"></span>
+</h2>
+<style>
+  h2 {
+    font-weight: 800;
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  #typing-text {
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    display: inline-block;
+  }
+
+  @keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: white }
+  }
+</style>
+
+  <script>
+const phrases = ["Web Developer 💻_","Problem Solver 🧩_", "A Tech Enthusiast 🚀_","Turning Ideas into Reality ⚡_"];
+const typingText = document.getElementById("typing-text");
+
+let i = 0; // phrase index
+let j = 0; // character index
+let isDeleting = false;
+
+function type() {
+  const currentPhrase = phrases[i];
+  
+  if (!isDeleting) {
+    typingText.textContent = currentPhrase.substring(0, j + 1);
+    j++;
+    if (j === currentPhrase.length) {
+      isDeleting = true;
+      setTimeout(type, 1000); // Pause before deleting
+      return;
+    }
+  } else {
+    typingText.textContent = currentPhrase.substring(0, j - 1);
+    j--;
+    if (j === 0) {
+      isDeleting = false;
+      i = (i + 1) % phrases.length;
+    }
+  }
+  
+  setTimeout(type, isDeleting ? 80 : 120);
+}
+
+setInterval(() => {
+  typingText.style.borderRightColor = typingText.style.borderRightColor === "transparent" ? "white" : "transparent";
+}, 500);
+
+type();
+</script>
+        <p class="tagline">Passionate about building web apps & AI‑driven solutions.</p>
+
+        <a class="btn" href="#journey">
+          <span class="shimmer"></span>
+          <strong>My Journey</strong>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <div class="social-quad">
+          <a class="sbtn" href="mailto:suhasb492@gmail.com" title="Email">✉️</a>
+          <a class="sbtn" href="https://www.linkedin.com/in/bsuhas1208" onclick="https://www.linkedin.com/in/bsuhas1208)" title="LinkedIn">in</a>
+          <a class="sbtn" href="https://github.com/suhasbshetty" onclick="https://github.com/suhasbshetty" title="GitHub">🐙</a>
+          <a class="sbtn" href="#" onclick="" title="Instagram">💬</a>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div>
+        <div class="codecard callout">
+          <div class="code-top"><span class="dot d-red"></span><span class="dot d-yellow"></span><span class="dot d-green"></span><span style="margin-left:8px">// My Profile Code Block</span></div>
+       <pre>
+<span style="color:#c792ea;">const</span> <span style="color:#82aaff;">me</span> = {
+  <span style="color:#96e422;">name</span>: <span style="color:#ec8d08;">'B Suhas'</span>,
+  <span style="color:#96e422;">role</span>: <span style="color:#ec8d08;">'CSE Student'</span>,
+  <span style="color:#96e422;">skills</span>:[<span style="color:#ec8d08;">'Java'</span>,<span style="color:#ec8d08;;">'Spring Boot'</span>,<span style="color:#ec8d08;;">'PostgreSQL'</span>,<span style="color:#ec8d08;;">'More...'</span>],
+};
+</pre>
+
+        </div>
+        <div class="hero-ill"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Developer workspace illustration"/></div>
+      </div>
+    </section>
+
+    <!-- =================== JOURNEY (mini timeline) =================== -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="card" style="padding:22px 24px">
+          <h2 style="margin:0 0 12px">My Journey</h2>
+          <p class="muted">My journey in technology began with a deep curiosity for problem-solving and a drive to understand how systems work at their core. Starting with a strong foundation in programming, algorithms, and computer science fundamentals, I gradually expanded my expertise into areas such as data analytics, machine learning, and cloud technologies.</p>
+          <p>Through academic learning, internships, and active participation in the tech community, I have developed the ability to approach challenges with both analytical precision and creative thinking. Collaborating with diverse teams has strengthened my adaptability, communication, and leadership skills, while also instilling the importance of continuous learning in an ever-evolving industry.</p>
+          <p>My understanding of data structures, algorithms, operating systems, and computer networks enables me to design efficient, scalable solutions. I am adept at working with SQL, MySQL, and PostgreSQL for database management and optimization.</p>
+          <p>Today, I see myself not just as a learner, but as a professional committed to leveraging technology to create efficient, scalable, and impactful solutions  while constantly pushing the boundaries of my own capabilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== SKILLS =================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 style="margin:0 0 16px">Development Skills</h2>
+        <div class="skills-wrap">
+          <div class="card skills-text">
+            <p>I am a developer with strengths in <strong>Java</strong>, <strong>Spring Boot</strong>, <strong>JavaScript</strong>, and data tooling like <strong>PostgreSQL</strong>, <strong>Power BI</strong>, and <strong>Tableau</strong>. I enjoy building clean, scalable services and modern, responsive UIs.</p>
+            <p>I possess a versatile set of development skills that span across multiple domains of software engineering. My core expertise lies in Java and C programming, complemented by strong proficiency in HTML, CSS, and JavaScript for web development. I have hands-on experience building robust applications using Spring Core and Spring Boot, ensuring clean architecture and maintainable code.</p>
+            <p>My understanding of data structures, algorithms, operating systems, and computer networks enables me to design efficient, scalable solutions. I am adept at working with SQL, MySQL, and PostgreSQL for database management and optimization.</p>
+          </div>
+          <div class="card">
+            <div class="skills-grid">
+              <div class="skill"><img alt="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"/><span>Java</span></div>
+              <div class="skill"><img alt="JS" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/><span>JavaScript</span></div>
+              <div class="skill"><img alt="Spring" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"/><span>Spring Boot</span></div>
+              <div class="skill"><img alt="React" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/><span>React</span></div>
+              <div class="skill"><img alt="HTML" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg"/><span>HTML</span></div>
+              <div class="skill"><img alt="CSS" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg"/><span>CSS</span></div>
+              <div class="skill"><img alt="PostgreSQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"/><span>PostgreSQL</span></div>
+              <div class="skill"><img alt="Python" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"/><span>Python</span></div>
+              <div class="skill"><img alt="Docker" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"/><span>Docker</span></div>
+              <div class="skill"><img alt="Kubernetes" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg"/><span>Kubernetes</span></div>
+              <div class="skill"><img alt="Linux" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"/><span>Linux</span></div>
+              <div class="skill"><img alt="MySQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"/><span>MySQL</span></div>
+              <div class="skill"><img alt="VS Code" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" /><span>VS Code</span></div>
+              <div class="skill"><img alt="MySQL" src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" /><span>Power BI</span></div>
+              <div class="skill">  <img alt="Jupyter" src="https://upload.wikimedia.org/wikipedia/commons/3/38/Jupyter_logo.svg" /><span>Jupyter</span></div>
+              <div class="skill"> <img alt="Tableau" src="https://cdn.worldvectorlogo.com/logos/tableau-software.svg" /><span>Tableau</span></div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== PROJECTS =================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 style="margin:0 0 16px">Projects</h2>
+        <div class="projects-grid">
+          <article class="card project">
+            <h3>Article Authenticity Analyzer</h3>
+            <p>NLP pipeline to classify fake vs real articles (~98% accuracy).</p>
+          </article>
+          <article class="card project">
+            <h3>Online Voting System</h3>
+            <p>Secure voting with realtime results & multi‑level authentication.</p>
+          </article>
+          <article class="card project">
+            <h3>Malicious URL Detection</h3>
+            <p>URL classifier using ML + deep features (~95% accuracy).</p>
+          </article>
+          <article class="card project">
+            <h3>Chatbot Assistant</h3>
+            <p>It leverages Natural Language Processing (NLP) and Machine Learning to understand intent, process queries, and generate human-like replies.</p>
+          </article>
+          <article class="card project">
+            <h3>Brain Tumor Detection using ResNet50</h3>
+            <p>An advanced deep learning model developed to accurately classify brain MRI scans and detect the presence of tumors.</p>
+          </article>
+          <article class="card project">
+            <h3>Connect Nest – Event Management Portal</h3>
+            <p>A comprehensive event management platform designed to streamline the planning, organization, and participation process for college and community events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== RESUME =================== -->
+    <section id="resume" class="section">
+      <div class="container">
+        <h2 style="margin:0 0 16px">Resume</h2>
+        <div class="resume-wrap">
+          <div class="resume-preview">
+            <iframe src="Suhasb_Resume_updated.pdf#view=FitH" title="Resume Preview"></iframe>
+          </div>
+          <div class="card" style="padding:18px; display:flex; flex-direction:column; gap:12px; position:sticky; top:90px">
+            <p class="muted">Prefer a copy?</p>
+            <a class="btn" href="Suhasb_Resume_updated.pdf" download>
+              <span class="shimmer"></span>
+              Resume
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- =================== CONTACT =================== -->
+<section id="contact" class="section" style="padding:50px 20px; background:#bbb5b5; font-family:sans-serif;">
+  <div class="container" style="max-width:800px; margin:auto; text-align:center;">
+    
+    <h2 style="margin-bottom:24px; font-size:28px; color:#333;">Contact</h2>
+    
+    <div class="contact-grid" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; justify-content:center;">
+      
+      <!-- Email Card -->
+      <div class="card" 
+           style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); transition:transform 0.2s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)'" 
+           onmouseout="this.style.transform='scale(1)'">
+        <p style="font-size:18px; margin:0 0 8px; color:#333">📧 Email</p>
+        <a href="mailto:suhasb492@gmail.com" 
+           style="color:#25d366; text-decoration:none; font-size:16px;">
+           Contact on Mail
+        </a>
+      </div>
+      
+      <!-- Phone Card -->
+      <div class="card" 
+           style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); transition:transform 0.2s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)'" 
+           onmouseout="this.style.transform='scale(1)'">
+        <p style="font-size:18px; margin:0 0 8px; color:#333">📱 Phone</p>
+        <a href="tel:+917676279731" 
+           style="color:#25d366; text-decoration:none; font-size:16px;">
+           Contact +91 7676279731
+        </a>
+      </div>
+      
+      <!-- WhatsApp Card -->
+      <div class="card" 
+           style="background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); transition:transform 0.2s; cursor:pointer;"
+           onmouseover="this.style.transform='scale(1.05)'" 
+           onmouseout="this.style.transform='scale(1)'">
+        <p style="font-size:18px; margin:0 0 8px; color:#333">💬 WhatsApp</p>
+        <a href="https://wa.me/917676279731" target="_blank"
+           style="color:#25d366; text-decoration:none; font-size:16px;">
+           Chat on WhatsApp
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> B Suhas. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const setTheme = (t) => { root.classList.toggle('dark', t==='dark'); localStorage.setItem('theme', t); themeToggle.textContent = t==='dark' ? '☀️' : '🌙'; };
+    setTheme(localStorage.getItem('theme') || 'light');
+    themeToggle.addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
